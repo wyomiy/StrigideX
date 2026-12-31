@@ -1,0 +1,70 @@
+.today34{display:none}
+#owlFab{position:static!important;flex:none;box-shadow:none;width:44px;height:44px;padding:2px}
+#owlFab canvas{width:100%;height:100%;object-fit:contain}
+#caG>*{min-width:0}
+#caG .card.pad{padding-inline:8px}
+#center .gbar,#center .gwrap{min-width:0;max-width:100%}
+#center .gbar{flex-wrap:wrap}
+#center .gbar>div:first-child{min-width:0;overflow-wrap:anywhere}
+#center canvas.gcanvas{max-width:100%;max-height:100%}
+@media(max-width:1024px){
+ .gwrap:has(.today34){height:auto;min-height:100%;padding-bottom:12px}
+ #center .gwrap:has(.today34) #gstage{flex:0 0 clamp(198px,29dvh,310px);min-height:198px;border-bottom:1px solid var(--line)}
+ #center .gwrap.list:has(.today34) #gstage{flex-basis:350px}
+ .today34{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(286px,100%),1fr));gap:16px;padding:6px 14px 14px;align-items:start}
+ .today34 h2{display:flex;align-items:center;justify-content:space-between;font-size:16px;letter-spacing:-.02em;margin:0 0 6px}
+ .today34 h2 span{font:600 13px var(--mono);color:var(--warm)}
+ .today34 a{display:flex;align-items:center;gap:9px;padding:9px 10px;min-height:50px;color:var(--strong);font-size:14px;line-height:1.35;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-top:6px}
+ .today34 a>span{flex:1;min-width:0;overflow-wrap:anywhere}
+ .today34 a svg:first-child{color:var(--warm)}
+ .today34 a small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+ .today34 a:hover,.today34 a:focus-visible{border-color:var(--warm);background:var(--raised)}
+ #center #graphToggle{margin:0 12px;align-self:start}
+ #center .gbar .btn,#center .gbar summary{padding-inline:9px}
+ .gstage .glegend{display:none}
+ #center #gstage .gtools{top:6px;left:50%;transform:translateX(-50%);width:max-content;max-width:100%;justify-content:center}
+ #gstage.expandedTools .gtools{background:var(--surface)}
+}
+@media(pointer:coarse){
+ body :is(.top button,.top .brand,.top #acct,.top #displayMode,.top #gs,.nav a,.railL summary,.gwrap button,.gbar a,.gwrap summary,.fold>summary,#center .page .btn,#center .page .btn.ico,.mobar button,.gstage .gtools .btn,#center #graphToggle,#center .seg button,.accessCard button,.accessCard input,.accessCard summary){min-height:44px!important;min-width:44px!important;height:auto}
+ .top{gap:2px;padding-inline:4px}
+ .top #acct{height:44px;width:44px}
+ .top .brand{justify-content:center;padding-inline:2px}
+ #center .gbar .btn,#center .gbar summary{font-size:13px}
+ #center .gbar{gap:5px}
+ #center .gtools .btn{width:44px;padding:0}
+ #center .gtools{gap:0}
+ .top #gs{padding:0 6px}
+ #center .gstage .gsearchbox input{min-height:44px}
+ #center button.chip,#center a[href^="#/notebook?page="],#center #caG a.trunc,#railR .rel,#railR #sxI,#railR #sxG,.chipin input{min-height:44px;min-width:44px;height:auto}
+ #center button.chip{white-space:normal}
+ #center a[href^="#/notebook?page="],#caG a.trunc{display:inline-flex;align-items:center}
+ #caG .cal{grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+ #caG .cday{padding:3px;min-width:0}
+ #center #nbT{min-width:min(170px,100%);min-height:44px}
+}
+@media(max-width:560px){
+ .top .brand{display:none!important}
+ .top{justify-content:space-between;padding-inline:3px;gap:0}
+ .top .sp{display:none!important}
+ .top #gs{width:44px}
+ .mobar button{font:600 12px var(--sans);letter-spacing:-.25px}
+ #center .gbar>div:first-child{width:100%}
+ #center .gbar .btn,#center .gbar summary{padding-inline:7px;font-size:12px}
+ #center .gbar .btn svg{display:none}
+}
+@media(max-width:350px){
+ #center .gbar{padding-inline:6px}
+ #center .gbar .btn,#center .gbar summary{padding-inline:5px}
+ .mobar button{font-size:12px;letter-spacing:-.6px}
+}
+@media(pointer:coarse) and (max-width:370px){
+ .page:has(#caG){padding-inline:2px!important}
+ #caG .card.pad{padding-inline:1px}
+ #caG .cal{gap:0}
+}
+.install34{max-width:min(318px,85vw);font-size:14px;color:var(--text);margin:6px auto}
+.install34 summary{display:flex;justify-content:center;align-items:center;min-height:44px;cursor:pointer;color:var(--warm);font-weight:600}
+.install34 p{padding:8px 14px;border-left:2px solid var(--warm);line-height:1.5;text-align:left}
+#splash .install34{color:#edeafa}
+#splash .install34 summary{color:#f5be77}

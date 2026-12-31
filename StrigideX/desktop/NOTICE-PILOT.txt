@@ -1,0 +1,3 @@
+StrigideX 3.5.1 research preview
+
+Back up your library before upgrading. Use a private Windows account. Anyone using your OS profile can open the local vault after setup. Shared reviews use a separate Teams account. Only share records you have permission to disclose. Verify review decisions and calculations independently.

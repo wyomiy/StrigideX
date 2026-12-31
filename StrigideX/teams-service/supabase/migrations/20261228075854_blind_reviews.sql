@@ -1,0 +1,15 @@
+create table public.sx_reveals(room uuid not null,record uuid primary key,actor uuid not null default auth.uid() references auth.users,reason text not null check(length(trim(reason)) between 1 and 1000),created timestamptz not null default now(),foreign key(room,record) references public.sx_records(room,id));
+create table public.sx_votes(room uuid not null,record uuid not null,reviewer uuid not null default auth.uid() references auth.users,decision text not null check(decision in ('include','maybe','exclude')),note text not null check(length(note)<=3000 and (decision<>'exclude' or length(trim(note))>0)),created timestamptz not null default now(),primary key(record,reviewer),foreign key(room,record) references public.sx_records(room,id));
+create index sx_votes_room on public.sx_votes(room,reviewer);
+create index sx_reveals_room on public.sx_reveals(room);
+alter table public.sx_votes enable row level security;
+alter table public.sx_reveals enable row level security;
+revoke all on public.sx_votes,public.sx_reveals from public,anon,authenticated;
+grant select on public.sx_votes,public.sx_reveals to authenticated;
+grant insert(room,record,decision,note) on public.sx_votes to authenticated;
+grant insert(room,record,reason) on public.sx_reveals to authenticated;
+create policy reveal_read on public.sx_reveals for select to authenticated using(sx.role_in(room) is not null);
+create policy reveal_write on public.sx_reveals for insert to authenticated with check(sx.role_in(room) in ('owner','adjudicator') and actor=(select auth.uid()));
+create policy votes_read on public.sx_votes for select to authenticated using(sx.role_in(room) is not null and (reviewer=(select auth.uid()) or exists(select from public.sx_reveals v where v.record=sx_votes.record and v.room=sx_votes.room)));
+create policy votes_write on public.sx_votes for insert to authenticated with check(sx.role_in(room) is not null and reviewer=(select auth.uid()) and not exists(select from public.sx_reveals v where v.record=sx_votes.record));
+alter publication supabase_realtime add table public.sx_reveals,public.sx_votes;
